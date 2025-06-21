@@ -20,7 +20,7 @@
 2. 配置 Hadoop 环境（单节点或集群）
 3. 安装 MySQL 并使用 `sql/init.sql` 创建数据库架构
 4. 在 `config/database.properties` 中更新数据库连接信息
-5. 在 `src/main/java/com/clouddrive/util/HDFSUtil.java` 中更新 HDFS URL
+5. 在 `src/main/resources/hdfs.properties` 中更新 HDFS URL
 
 ## 代码规范
 
@@ -79,7 +79,7 @@ This project's documentation supports Chinese, English, and French. We welcome h
 2. Configure Hadoop environment (single-node or cluster)
 3. Install MySQL and create the database schema using `sql/init.sql`
 4. Update database connection information in `config/database.properties`
-5. Update HDFS URL in `src/main/java/com/clouddrive/util/HDFSUtil.java`
+5. Update HDFS URL in `src/main/resources/hdfs.properties`
 
 ## Coding Standards
 
@@ -138,7 +138,7 @@ La documentation de ce projet est disponible en chinois, anglais et français. N
 2. Configurez l'environnement Hadoop (nœud unique ou cluster)
 3. Installez MySQL et créez le schéma de base de données en utilisant `sql/init.sql`
 4. Mettez à jour les informations de connexion à la base de données dans `config/database.properties`
-5. Mettez à jour l'URL HDFS dans `src/main/java/com/clouddrive/util/HDFSUtil.java`
+5. Mettez à jour l'URL HDFS dans `src/main/resources/hdfs.properties`
 
 ## Normes de Codage
 

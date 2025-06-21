@@ -83,16 +83,4 @@ Thumbs.db
 
 # User data directories
 /user-data/
-/uploads/
-
-### Eclipse ###
-.apt_generated
-.factorypath
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-### Mac OS ###
-.DS_Store
+/uploads/ 

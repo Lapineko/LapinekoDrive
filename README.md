@@ -2,7 +2,7 @@
 
 <div align="center">
   
-![LapinekoDrive Logo](src/main/resources/icons/upload.png)
+<img src="src/main/resources/icons/logo.png" alt="LapinekoDrive Logo" width="150" height="150" style="border-radius: 50%; object-fit: cover;">
 
 **轻量级、易用的私有云存储系统**
 
@@ -53,11 +53,11 @@ LapinekoDrive 是一个基于 Java Swing 和 HDFS 的轻量级云存储系统，
 
 3. 配置 HDFS
    - 确保 Hadoop/HDFS 服务正在运行
-   - 在 `src/main/java/com/clouddrive/util/HDFSUtil.java` 中更新 HDFS URL
+   - 在 `src/main/resources/hdfs.properties` 中更新 HDFS URL
 
 4. 构建并运行应用
    ```
-   cd aerodrive
+   cd LapinekoDrive
    javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
    java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
    ```
@@ -109,11 +109,11 @@ LapinekoDrive is a lightweight cloud storage system based on Java Swing and HDFS
 
 3. Configure HDFS
    - Ensure Hadoop/HDFS services are running
-   - Update HDFS URL in `src/main/java/com/clouddrive/util/HDFSUtil.java`
+   - Update HDFS URL in `src/main/resources/hdfs.properties`
 
 4. Build and Run the Application
    ```
-   cd aerodrive
+   cd LapinekoDrive
    javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
    java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
    ```
@@ -165,11 +165,11 @@ LapinekoDrive est un système de stockage en nuage léger basé sur Java Swing e
 
 3. Configurer HDFS
    - Assurez-vous que les services Hadoop/HDFS sont en cours d'exécution
-   - Mettez à jour l'URL HDFS dans `src/main/java/com/clouddrive/util/HDFSUtil.java`
+   - Mettez à jour l'URL HDFS dans `src/main/resources/hdfs.properties`
 
 4. Compiler et Exécuter l'Application
    ```
-   cd aerodrive
+   cd LapinekoDrive
    javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
    java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
    ```
