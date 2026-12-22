@@ -22,7 +22,7 @@ LapinekoDrive 是一个基于 Java Swing 的桌面云盘（网盘）应用。文
 
 ## 功能特性
 
-- **用户账户**：支持注册（用户名、密码、邮箱、手机号）与登录；新用户默认分配 5 GB 空间，`sql/init.sql` 内置 `admin`/`admin` 账号（10 GB）
+- **用户账户**：支持注册（用户名、密码、邮箱、手机号）与登录；新用户默认分配 5 GB 空间。`sql/init.sql` 会创建初始管理员账号（10 GB），其用户名与初始密码见该脚本
 - **文件上传**：支持多选文件上传与拖拽上传，带进度对话框；上传前检查空间配额，同名文件自动重命名为 `name(1).ext` 形式
 - **文件下载**：勾选一个或多个文件批量下载到本地目录（不支持下载文件夹）
 - **目录管理**：新建文件夹、重命名（目录下子项路径同步更新）、删除（二次确认，删除目录时递归删除其内容）
@@ -48,6 +48,8 @@ LapinekoDrive 是一个基于 Java Swing 的桌面云盘（网盘）应用。文
 - MySQL 5.7 或更高版本
 - 依赖 jar 包：Hadoop 客户端 jar（如 hadoop-common、hadoop-hdfs-client 等）与 MySQL Connector/J 8.x。仓库未内置这些依赖，需自行准备
 
+> 以上版本要求（含技术栈中的版本号）根据源码分析推断，仓库未提供依赖清单，尚未在实际环境中验证，仅作为建议参考，请按实际环境调整。
+
 ### 1. 克隆仓库
 
 ```bash
@@ -61,7 +63,7 @@ cd LapinekoDrive
 mysql -u root -p < sql/init.sql
 ```
 
-该脚本创建 `clouddrive` 数据库及 `users`、`files` 两张表，并写入默认管理员账号 `admin`/`admin`。
+该脚本创建 `clouddrive` 数据库及 `users`、`files` 两张表，并创建初始管理员账号（10 GB），其用户名与初始密码见脚本内容。**请在部署或首次登录前务必修改该账号的默认密码。**
 
 ### 3. 修改配置
 
@@ -70,7 +72,7 @@ mysql -u root -p < sql/init.sql
 
 ### 4. 编译
 
-将准备好的依赖 jar 放入 `lib/` 目录，然后在仓库根目录执行：
+将准备好的依赖 jar 放入 `lib/` 目录，然后在仓库根目录执行（以下 bash 命令适用于 Git Bash / WSL / Linux / macOS）：
 
 ```bash
 mkdir -p lib out
@@ -83,11 +85,11 @@ javac -encoding UTF-8 -cp "lib/*" -d out $(find src/main/java -name "*.java")
 java -cp "out:src/main/resources:lib/*" com.clouddrive.main.CloudDriveApplication
 ```
 
-> 请在仓库根目录下运行：程序按相对路径读取 `config/database.properties` 和图标资源。Windows 下 classpath 分隔符请使用 `;`。
+> 编译与运行命令为根据源码整理的参考命令，尚未在实际环境中验证通过。请在仓库根目录下运行：程序按相对路径读取 `config/database.properties` 和图标资源。Windows 下 classpath 分隔符请使用 `;`，`mkdir`、`find` 等 bash 命令请改用你所用终端的等效命令。
 
 ## 使用说明
 
-1. 启动后进入登录界面，使用 `admin`/`admin` 登录，或点击“注册”创建新账号。
+1. 启动后进入登录界面。建议点击“注册”创建你自己的账号并使用该账号登录；如需使用 `sql/init.sql` 内置的初始管理员账号，请先查看该脚本获取凭据，并务必在首次使用前修改默认密码。
 2. 主界面左侧为目录树，右侧为文件区域；顶部工具栏提供上传、下载、新建文件夹、删除、重命名、刷新、视图切换、返回上一级和搜索。
 3. 上传：点击“上传”选择一个或多个文件，或直接将文件拖入右侧文件区域（暂不支持拖拽文件夹）。
 4. 下载：勾选文件后点击“下载”，选择本地保存目录。

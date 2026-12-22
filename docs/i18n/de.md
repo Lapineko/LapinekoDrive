@@ -22,7 +22,7 @@ Die Anwendung läuft als Desktop-Client und bietet eine grafische Oberfläche f�
 
 ## Funktionen
 
-- **Benutzerkonten**: Registrierung (Benutzername, Passwort, E-Mail, Telefonnummer) und Anmeldung; neue Benutzer erhalten standardmäßig 5 GB Kontingent, `sql/init.sql` legt ein `admin`/`admin`-Konto (10 GB) an
+- **Benutzerkonten**: Registrierung (Benutzername, Passwort, E-Mail, Telefonnummer) und Anmeldung; neue Benutzer erhalten standardmäßig 5 GB Kontingent. `sql/init.sql` legt außerdem ein initiales Administratorkonto (10 GB) an; Benutzername und Anfangspasswort sind in diesem Skript angegeben
 - **Datei-Upload**: Mehrfachauswahl und Drag-and-Drop mit Fortschrittsdialog; vor dem Upload wird das Kontingent geprüft, Namenskonflikte werden automatisch als `name(1).ext` aufgelöst
 - **Datei-Download**: Ein oder mehrere Dateien per Kontrollkästchen auswählen und gebündelt in ein lokales Verzeichnis herunterladen (Ordner können nicht heruntergeladen werden)
 - **Verzeichnisverwaltung**: Ordner anlegen, umbenennen (Pfade der Unterelemente werden mitaktualisiert) und löschen (mit Bestätigung; beim Löschen eines Verzeichnisses wird sein Inhalt rekursiv entfernt)
@@ -48,6 +48,8 @@ Die Anwendung läuft als Desktop-Client und bietet eine grafische Oberfläche f�
 - MySQL 5.7 oder höher
 - Abhängigkeits-JARs: Hadoop-Client-JARs (z. B. hadoop-common, hadoop-hdfs-client) und MySQL Connector/J 8.x. Diese sind nicht im Repository enthalten und müssen separat beschafft werden
 
+> Die oben genannten Versionsangaben (einschließlich der Versionsnummern im Technologiestack) werden aus der Codeanalyse abgeleitet; das Repository enthält kein Abhängigkeitsmanifest, und sie wurden in keiner realen Umgebung verifiziert. Bitte als Vorschläge verstehen und an die eigene Umgebung anpassen.
+
 ### 1. Repository klonen
 
 ```bash
@@ -61,7 +63,7 @@ cd LapinekoDrive
 mysql -u root -p < sql/init.sql
 ```
 
-Dieses Skript legt die Datenbank `clouddrive` sowie die Tabellen `users` und `files` an und fügt das Standard-Administratorkonto `admin`/`admin` ein.
+Dieses Skript legt die Datenbank `clouddrive` sowie die Tabellen `users` und `files` an und fügt ein initiales Administratorkonto (10 GB) ein, dessen Benutzername und Anfangspasswort im Skript stehen. **Ändern Sie unbedingt das Standardpasswort dieses Kontos, bevor Sie die Anwendung bereitstellen oder sich zum ersten Mal anmelden.**
 
 ### 3. Konfiguration anpassen
 
@@ -70,7 +72,7 @@ Dieses Skript legt die Datenbank `clouddrive` sowie die Tabellen `users` und `fi
 
 ### 4. Kompilieren
 
-Die Abhängigkeits-JARs in ein Verzeichnis `lib/` legen und anschließend im Repository-Stammverzeichnis ausführen:
+Die Abhängigkeits-JARs in ein Verzeichnis `lib/` legen und anschließend im Repository-Stammverzeichnis ausführen (diese bash-Befehle gelten für Git Bash / WSL / Linux / macOS):
 
 ```bash
 mkdir -p lib out
@@ -83,15 +85,15 @@ javac -encoding UTF-8 -cp "lib/*" -d out $(find src/main/java -name "*.java")
 java -cp "out:src/main/resources:lib/*" com.clouddrive.main.CloudDriveApplication
 ```
 
-> Die Anwendung muss aus dem Repository-Stammverzeichnis gestartet werden: Sie liest `config/database.properties` und die Icon-Ressourcen über relative Pfade. Unter Windows ist `;` als Classpath-Trennzeichen zu verwenden.
+> Die Kompilier- und Startbefehle sind Referenzbefehle, die aus dem Code abgeleitet wurden, und wurden in keiner realen Umgebung verifiziert. Die Anwendung muss aus dem Repository-Stammverzeichnis gestartet werden: Sie liest `config/database.properties` und die Icon-Ressourcen über relative Pfade. Unter Windows ist `;` als Classpath-Trennzeichen zu verwenden; bash-Befehle wie `mkdir` und `find` sind durch die Entsprechungen Ihres Terminals zu ersetzen.
 
 ## Verwendung
 
-1. Beim Start erscheint das Anmeldefenster. Mit `admin`/`admin` anmelden oder auf „Registrieren“ klicken, um ein neues Konto zu erstellen.
+1. Beim Start erscheint das Anmeldefenster. Es wird empfohlen, auf „Registrieren“ zu klicken, ein eigenes Konto zu erstellen und sich damit anzumelden. Falls Sie das in `sql/init.sql` integrierte initiale Administratorkonto benötigen, entnehmen Sie die Zugangsdaten diesem Skript und ändern Sie unbedingt vor der ersten Verwendung das Standardpasswort.
 2. Das Hauptfenster zeigt links den Verzeichnisbaum und rechts den Dateibereich; die Symbolleiste bietet Upload, Download, neuer Ordner, Löschen, Umbenennen, Aktualisieren, Ansichtswechsel, Zurück und Suche.
 3. Upload: Auf „Hochladen“ klicken, um eine oder mehrere Dateien auszuwählen, oder Dateien direkt in den Dateibereich ziehen (Ordner-Drag-and-Drop wird noch nicht unterstützt).
 4. Download: Gewünschte Dateien markieren, auf „Herunterladen“ klicken und ein lokales Zielverzeichnis wählen.
-5. Suche: Ein Stichwort in die Symbolleiste eingeben, um unscharf nach Dateinamen zu suchen; über die Löschen-Schaltfläche zurück in den Browsing-Modus wechseln.
+5. Suche: Ein Stichwort in die Symbolleiste eingeben, um unscharf nach Dateinamen zu suchen; mit einem Klick auf das X-Symbol neben dem Suchfeld die Suche zurücksetzen und zur normalen Ansicht zurückkehren.
 6. Die Statusleiste zeigt die Speichernutzung des aktuellen Kontos in Echtzeit an.
 
 ## Konfiguration

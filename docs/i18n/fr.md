@@ -22,7 +22,7 @@ Le projet s'exécute sous forme de client de bureau et offre une interface graph
 
 ## Fonctionnalités
 
-- **Comptes utilisateurs** : inscription (nom d'utilisateur, mot de passe, e-mail, numéro de téléphone) et connexion ; chaque nouvel utilisateur reçoit par défaut 5 Go d'espace, et `sql/init.sql` crée un compte `admin`/`admin` (10 Go)
+- **Comptes utilisateurs** : inscription (nom d'utilisateur, mot de passe, e-mail, numéro de téléphone) et connexion ; chaque nouvel utilisateur reçoit par défaut 5 Go d'espace. `sql/init.sql` crée également un compte administrateur initial (10 Go) ; son nom d'utilisateur et son mot de passe initial sont indiqués dans ce script
 - **Téléversement de fichiers** : sélection multiple et glisser-déposer avec boîte de dialogue de progression ; le quota est vérifié avant le téléversement et les conflits de noms sont résolus automatiquement sous la forme `name(1).ext`
 - **Téléchargement de fichiers** : sélection d'un ou plusieurs fichiers par cases à cocher et téléchargement groupé vers un répertoire local (les dossiers ne peuvent pas être téléchargés)
 - **Gestion des répertoires** : création de dossiers, renommage (les chemins des éléments enfants sont mis à jour), suppression (avec confirmation ; la suppression d'un répertoire efface récursivement son contenu)
@@ -48,6 +48,8 @@ Le projet s'exécute sous forme de client de bureau et offre une interface graph
 - MySQL 5.7 ou supérieur
 - JAR de dépendances : JAR clients Hadoop (par ex. hadoop-common, hadoop-hdfs-client) et MySQL Connector/J 8.x. Ces dépendances ne sont pas incluses dans le dépôt et doivent être obtenues séparément
 
+> Les versions indiquées ci-dessus (y compris dans la stack technique) sont déduites de l'analyse du code source ; le dépôt ne fournit aucun manifeste de dépendances et elles n'ont pas été vérifiées dans un environnement réel. Considérez-les comme des suggestions et adaptez-les à votre environnement.
+
 ### 1. Cloner le dépôt
 
 ```bash
@@ -61,7 +63,7 @@ cd LapinekoDrive
 mysql -u root -p < sql/init.sql
 ```
 
-Ce script crée la base `clouddrive` ainsi que les tables `users` et `files`, et insère le compte administrateur par défaut `admin`/`admin`.
+Ce script crée la base `clouddrive` ainsi que les tables `users` et `files`, et insère un compte administrateur initial (10 Go) dont le nom d'utilisateur et le mot de passe initial sont indiqués dans le script. **Veillez à modifier le mot de passe par défaut de ce compte avant le déploiement ou la première connexion.**
 
 ### 3. Modifier la configuration
 
@@ -70,7 +72,7 @@ Ce script crée la base `clouddrive` ainsi que les tables `users` et `files`, et
 
 ### 4. Compiler
 
-Placez les JAR de dépendances dans un répertoire `lib/`, puis exécutez depuis la racine du dépôt :
+Placez les JAR de dépendances dans un répertoire `lib/`, puis exécutez depuis la racine du dépôt (ces commandes bash s'appliquent à Git Bash / WSL / Linux / macOS) :
 
 ```bash
 mkdir -p lib out
@@ -83,15 +85,15 @@ javac -encoding UTF-8 -cp "lib/*" -d out $(find src/main/java -name "*.java")
 java -cp "out:src/main/resources:lib/*" com.clouddrive.main.CloudDriveApplication
 ```
 
-> Lancez l'application depuis la racine du dépôt : elle lit `config/database.properties` et les ressources d'icônes via des chemins relatifs. Sous Windows, utilisez `;` comme séparateur de classpath.
+> Les commandes de compilation et d'exécution sont des commandes de référence établies à partir du code source et n'ont pas été vérifiées dans un environnement réel. Lancez l'application depuis la racine du dépôt : elle lit `config/database.properties` et les ressources d'icônes via des chemins relatifs. Sous Windows, utilisez `;` comme séparateur de classpath et remplacez les commandes bash comme `mkdir` et `find` par les équivalents de votre terminal.
 
 ## Utilisation
 
-1. Au démarrage, la fenêtre de connexion s'ouvre. Connectez-vous avec `admin`/`admin`, ou cliquez sur « S'inscrire » pour créer un nouveau compte.
+1. Au démarrage, la fenêtre de connexion s'ouvre. Il est recommandé de cliquer sur « S'inscrire » pour créer votre propre compte et de vous connecter avec celui-ci. Si vous devez utiliser le compte administrateur initial intégré à `sql/init.sql`, consultez ce script pour connaître ses identifiants et veillez à modifier le mot de passe par défaut avant la première utilisation.
 2. La fenêtre principale affiche l'arborescence des répertoires à gauche et la zone de fichiers à droite ; la barre d'outils propose le téléversement, le téléchargement, la création de dossier, la suppression, le renommage, l'actualisation, le changement de vue, le retour et la recherche.
 3. Téléversement : cliquez sur « Téléverser » pour choisir un ou plusieurs fichiers, ou glissez directement des fichiers dans la zone de fichiers (le glisser-déposer de dossiers n'est pas encore pris en charge).
 4. Téléchargement : cochez les fichiers souhaités, cliquez sur « Télécharger », puis choisissez un répertoire local de destination.
-5. Recherche : saisissez un mot-clé dans la barre d'outils pour une recherche approximative par nom de fichier ; cliquez sur le bouton d'effacement pour revenir au mode navigation.
+5. Recherche : saisissez un mot-clé dans la barre d'outils pour une recherche approximative par nom de fichier ; cliquez sur le bouton d'effacement de la recherche (icône X) pour revenir à la vue normale.
 6. La barre d'état affiche en temps réel l'utilisation de l'espace du compte courant.
 
 ## Configuration
