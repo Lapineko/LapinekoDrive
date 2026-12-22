@@ -1,179 +1,136 @@
-# LapinekoDrive - 云端存储解决方案
+# LapinekoDrive
 
 <div align="center">
-  
-<img src="src/main/resources/icons/logo.png" alt="LapinekoDrive Logo" width="150" height="150" style="border-radius: 50%; object-fit: cover;">
-
-**轻量级、易用的私有云存储系统**
-
-[中文](#zh-cn) | [English](#en) | [Français](#fr)
-
+<img src="src/main/resources/icons/logo.png" alt="LapinekoDrive Logo" width="120">
 </div>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0">
+  <img src="https://img.shields.io/badge/Java-8%2B-orange.svg" alt="Java: 8+">
+  <img src="https://img.shields.io/badge/Storage-HDFS-lightgrey.svg" alt="Storage: HDFS">
+</p>
 
-<a id="zh-cn"></a>
-## [中文] LapinekoDrive - 云端存储解决方案
+**基于 Java Swing + HDFS + MySQL 的轻量级桌面云盘应用**
 
-LapinekoDrive 是一个基于 Java Swing 和 HDFS 的轻量级云存储系统，为用户提供文件上传、下载、共享和管理功能，帮助个人和小型团队轻松管理和共享数据。
+**语言 / Language:** [简体中文](README.md) | [正體中文](docs/i18n/zh-TW.md) | [English](docs/i18n/en.md) | [Français](docs/i18n/fr.md) | [Deutsch](docs/i18n/de.md) | [日本語](docs/i18n/ja.md) | [Español](docs/i18n/es.md) | [한국어](docs/i18n/ko.md)
 
-### 主要功能
+## 简介
 
-- 📁 文件上传与下载：支持各种类型文件的上传与下载
-- 🗂️ 文件管理：创建文件夹、重命名、删除、移动文件
-- 🔍 文件搜索：快速查找您需要的文件
-- 👥 用户管理：注册、登录和个人信息管理
-- 💾 基于 HDFS 的可靠存储：利用 Hadoop 分布式文件系统提供可靠存储
-- 🖥️ 友好的图形用户界面：直观易用的操作界面
+LapinekoDrive 是一个基于 Java Swing 的桌面云盘（网盘）应用。文件内容存储在 HDFS（Hadoop 分布式文件系统）中，用户信息与文件元数据存储在 MySQL 数据库中，适合个人或小型团队在自有 Hadoop 环境上搭建私有的文件存储与管理工具。
 
-### 技术栈
+本项目以桌面客户端形式运行，通过图形界面完成注册登录、文件上传下载、目录管理和文件搜索等操作。
 
-- Java Swing：构建桌面图形界面
-- HDFS (Hadoop 分布式文件系统)：提供文件存储功能
-- MySQL：存储用户信息和文件元数据
-- JDBC：数据库连接
+## 功能特性
 
-### 快速开始
+- **用户账户**：支持注册（用户名、密码、邮箱、手机号）与登录；新用户默认分配 5 GB 空间，`sql/init.sql` 内置 `admin`/`admin` 账号（10 GB）
+- **文件上传**：支持多选文件上传与拖拽上传，带进度对话框；上传前检查空间配额，同名文件自动重命名为 `name(1).ext` 形式
+- **文件下载**：勾选一个或多个文件批量下载到本地目录（不支持下载文件夹）
+- **目录管理**：新建文件夹、重命名（目录下子项路径同步更新）、删除（二次确认，删除目录时递归删除其内容）
+- **文件搜索**：按名称关键字模糊搜索当前用户的全部文件与目录
+- **浏览与视图**：左侧目录树、顶部路径导航与返回上一级；缩略图与列表两种视图，按扩展名显示文件类型图标
+- **空间统计**：状态栏显示当前账号的已用空间与总空间进度条
 
-#### 系统要求
-- Java JDK 8 或更高版本
-- Hadoop 3.x (单节点或集群)
+## 技术栈
+
+| 组件 | 用途 |
+| --- | --- |
+| Java Swing | 桌面图形界面 |
+| HDFS（Hadoop 3.x） | 文件内容存储，路径形如 `/user/<用户名>/...` |
+| MySQL 5.7+ | 存储用户信息与文件元数据 |
+| JDBC（MySQL Connector/J 8.x） | 数据库连接与访问 |
+
+## 快速开始
+
+### 环境要求
+
+- JDK 8 或更高版本
+- Hadoop 3.x，且 HDFS 服务已启动（默认地址 `hdfs://localhost:9000`）
 - MySQL 5.7 或更高版本
+- 依赖 jar 包：Hadoop 客户端 jar（如 hadoop-common、hadoop-hdfs-client 等）与 MySQL Connector/J 8.x。仓库未内置这些依赖，需自行准备
 
-#### 安装步骤
+### 1. 克隆仓库
 
-1. 克隆此仓库
-   ```
-   git clone https://github.com/Lapineko/LapinekoDrive.git
-   ```
+```bash
+git clone https://github.com/Lapineko/LapinekoDrive.git
+cd LapinekoDrive
+```
 
-2. 配置数据库
-   - 使用 `sql/init.sql` 创建必要的数据库和表
-   - 在 `config/database.properties` 中更新数据库连接信息
+### 2. 初始化数据库
 
-3. 配置 HDFS
-   - 确保 Hadoop/HDFS 服务正在运行
-   - 在 `src/main/resources/hdfs.properties` 中更新 HDFS URL
+```bash
+mysql -u root -p < sql/init.sql
+```
 
-4. 构建并运行应用
-   ```
-   cd LapinekoDrive
-   javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
-   java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
-   ```
+该脚本创建 `clouddrive` 数据库及 `users`、`files` 两张表，并写入默认管理员账号 `admin`/`admin`。
 
-### 许可证
+### 3. 修改配置
 
-本项目采用 [Apache License 2.0](LICENSE) 许可证。
+- `config/database.properties`：填写 `jdbc.url`、`jdbc.username`、`jdbc.password`
+- `src/main/resources/hdfs.properties`：按实际环境修改 `hdfs.url`
 
----
+### 4. 编译
 
-<a id="en"></a>
-## [English] LapinekoDrive - Cloud Storage Solution
+将准备好的依赖 jar 放入 `lib/` 目录，然后在仓库根目录执行：
 
-LapinekoDrive is a lightweight cloud storage system based on Java Swing and HDFS, providing file upload, download, sharing, and management capabilities to help individuals and small teams easily manage and share data.
+```bash
+mkdir -p lib out
+javac -encoding UTF-8 -cp "lib/*" -d out $(find src/main/java -name "*.java")
+```
 
-### Key Features
+### 5. 运行
 
-- 📁 File Upload & Download: Support for various file types
-- 🗂️ File Management: Create folders, rename, delete, and move files
-- 🔍 File Search: Quickly find the files you need
-- 👥 User Management: Register, login, and manage personal information
-- 💾 HDFS-based Reliable Storage: Leverage Hadoop Distributed File System for reliable storage
-- 🖥️ Friendly GUI: Intuitive and easy-to-use interface
+```bash
+java -cp "out:src/main/resources:lib/*" com.clouddrive.main.CloudDriveApplication
+```
 
-### Technology Stack
+> 请在仓库根目录下运行：程序按相对路径读取 `config/database.properties` 和图标资源。Windows 下 classpath 分隔符请使用 `;`。
 
-- Java Swing: Building desktop graphical interface
-- HDFS (Hadoop Distributed File System): File storage functionality
-- MySQL: Storing user information and file metadata
-- JDBC: Database connectivity
+## 使用说明
 
-### Quick Start
+1. 启动后进入登录界面，使用 `admin`/`admin` 登录，或点击“注册”创建新账号。
+2. 主界面左侧为目录树，右侧为文件区域；顶部工具栏提供上传、下载、新建文件夹、删除、重命名、刷新、视图切换、返回上一级和搜索。
+3. 上传：点击“上传”选择一个或多个文件，或直接将文件拖入右侧文件区域（暂不支持拖拽文件夹）。
+4. 下载：勾选文件后点击“下载”，选择本地保存目录。
+5. 搜索：在工具栏输入关键词，按文件名模糊搜索；点击清除按钮返回浏览模式。
+6. 状态栏实时显示当前账号的空间使用情况。
 
-#### System Requirements
-- Java JDK 8 or higher
-- Hadoop 3.x (single node or cluster)
-- MySQL 5.7 or higher
+## 配置说明
 
-#### Installation Steps
+| 文件 | 说明 |
+| --- | --- |
+| `config/database.properties` | MySQL 连接信息，程序以相对路径读取，需从仓库根目录运行 |
+| `src/main/resources/hdfs.properties` | HDFS 地址，从 classpath 读取，默认 `hdfs://localhost:9000` |
+| `sql/init.sql` | 数据库初始化脚本（建库、建表、内置管理员账号） |
 
-1. Clone this repository
-   ```
-   git clone https://github.com/Lapineko/LapinekoDrive.git
-   ```
+## 项目结构
 
-2. Configure Database
-   - Use `sql/init.sql` to create necessary database and tables
-   - Update database connection information in `config/database.properties`
+```
+LapinekoDrive/
+├── config/database.properties      # 数据库连接配置
+├── sql/init.sql                    # 数据库初始化脚本
+└── src/main/
+    ├── java/com/clouddrive/
+    │   ├── main/                   # 程序入口 CloudDriveApplication
+    │   ├── view/                   # Swing 界面（登录、注册、主界面）
+    │   ├── controller/             # 业务逻辑（用户、文件）
+    │   ├── dao/                    # 数据库访问
+    │   ├── model/                  # 数据模型（User、CloudFile）
+    │   └── util/                   # HDFS、数据库等工具类
+    └── resources/
+        ├── hdfs.properties         # HDFS 配置
+        └── icons/                  # 界面图标与 Logo
+```
 
-3. Configure HDFS
-   - Ensure Hadoop/HDFS services are running
-   - Update HDFS URL in `src/main/resources/hdfs.properties`
+## 已知限制
 
-4. Build and Run the Application
-   ```
-   cd LapinekoDrive
-   javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
-   java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
-   ```
+- 登录及修改密码逻辑直接比较明文密码，密码以明文形式存储于数据库，仅适合在可信环境中测试使用
+- 仓库未提供 Maven/Gradle 构建脚本，需手动编译并自备依赖 jar，亦不包含自动化测试
+- 暂不支持文件夹拖拽上传、文件移动、共享外链及多端同步等功能
 
-### License
+## 参与贡献
 
-This project is licensed under the [Apache License 2.0](LICENSE).
+欢迎通过 Issue 反馈问题或提交 Pull Request，流程与规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
----
+## 许可证
 
-<a id="fr"></a>
-## [Français] LapinekoDrive - Solution de Stockage en Nuage
-
-LapinekoDrive est un système de stockage en nuage léger basé sur Java Swing et HDFS, offrant des fonctionnalités de téléchargement, de téléversement, de partage et de gestion de fichiers pour aider les individus et les petites équipes à gérer et partager facilement leurs données.
-
-### Fonctionnalités Principales
-
-- 📁 Téléversement et Téléchargement de Fichiers : Prise en charge de divers types de fichiers
-- 🗂️ Gestion de Fichiers : Créer des dossiers, renommer, supprimer et déplacer des fichiers
-- 🔍 Recherche de Fichiers : Trouvez rapidement les fichiers dont vous avez besoin
-- 👥 Gestion des Utilisateurs : Inscription, connexion et gestion des informations personnelles
-- 💾 Stockage Fiable basé sur HDFS : Utilisation du système de fichiers distribué Hadoop
-- 🖥️ Interface Graphique Conviviale : Interface intuitive et facile à utiliser
-
-### Stack Technologique
-
-- Java Swing : Construction d'interface graphique de bureau
-- HDFS (Système de Fichiers Distribué Hadoop) : Fonctionnalité de stockage de fichiers
-- MySQL : Stockage des informations utilisateur et des métadonnées de fichiers
-- JDBC : Connectivité à la base de données
-
-### Démarrage Rapide
-
-#### Exigences Système
-- Java JDK 8 ou supérieur
-- Hadoop 3.x (nœud unique ou cluster)
-- MySQL 5.7 ou supérieur
-
-#### Étapes d'Installation
-
-1. Cloner ce dépôt
-   ```
-   git clone https://github.com/Lapineko/LapinekoDrive.git
-   ```
-
-2. Configurer la Base de Données
-   - Utilisez `sql/init.sql` pour créer la base de données et les tables nécessaires
-   - Mettez à jour les informations de connexion à la base de données dans `config/database.properties`
-
-3. Configurer HDFS
-   - Assurez-vous que les services Hadoop/HDFS sont en cours d'exécution
-   - Mettez à jour l'URL HDFS dans `src/main/resources/hdfs.properties`
-
-4. Compiler et Exécuter l'Application
-   ```
-   cd LapinekoDrive
-   javac -cp .:/path/to/hadoop/libs/* src/main/java/com/clouddrive/main/CloudDriveApplication.java
-   java -cp .:/path/to/hadoop/libs/* com.clouddrive.main.CloudDriveApplication
-   ```
-
-### Licence
-
-Ce projet est sous licence [Apache License 2.0](LICENSE). 
+本项目基于 [Apache License 2.0](LICENSE) 开源，详情见 [LICENSE](LICENSE) 文件。
