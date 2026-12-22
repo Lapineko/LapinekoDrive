@@ -22,7 +22,7 @@ El proyecto se ejecuta como cliente de escritorio y ofrece una interfaz gráfica
 
 ## Características
 
-- **Cuentas de usuario**: registro (nombre de usuario, contraseña, correo electrónico, número de teléfono) e inicio de sesión; los usuarios nuevos reciben 5 GB de cuota de forma predeterminada. `sql/init.sql` también crea una cuenta de administrador inicial (10 GB); su nombre de usuario y su contraseña inicial están indicadas en ese script
+- **Cuentas de usuario**: registro (nombre de usuario, contraseña, correo electrónico, número de teléfono) e inicio de sesión; los usuarios nuevos reciben 5 GB de cuota de forma predeterminada. `sql/init.sql` también crea una cuenta de administrador inicial (10 GB); su nombre de usuario y su contraseña inicial están indicados en ese script
 - **Subida de archivos**: selección múltiple y arrastrar y soltar con diálogo de progreso; se comprueba la cuota antes de subir y los conflictos de nombre se resuelven automáticamente con el formato `name(1).ext`
 - **Descarga de archivos**: seleccione uno o varios archivos mediante las casillas de verificación y descárguelos en lote a un directorio local (no se pueden descargar carpetas)
 - **Gestión de directorios**: crear carpetas, renombrar (las rutas de los elementos hijos se actualizan) y eliminar (con confirmación; al eliminar un directorio se borra su contenido de forma recursiva)
@@ -63,7 +63,7 @@ cd LapinekoDrive
 mysql -u root -p < sql/init.sql
 ```
 
-Este script crea la base de datos `clouddrive` y las tablas `users` y `files`, e inserta una cuenta de administrador inicial (10 GB) cuyo nombre de usuario y contraseña inicial están indicadas en el script. **Asegúrese de cambiar la contraseña predeterminada de esta cuenta antes de desplegar la aplicación o de iniciar sesión por primera vez.**
+Este script crea la base de datos `clouddrive` y las tablas `users` y `files`, e inserta una cuenta de administrador inicial (10 GB) cuyo nombre de usuario y contraseña inicial están indicados en el script. **Asegúrese de cambiar la contraseña predeterminada de esta cuenta antes de desplegar la aplicación o de iniciar sesión por primera vez.**
 
 ### 3. Editar la configuración
 
