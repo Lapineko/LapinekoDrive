@@ -63,7 +63,7 @@ cd LapinekoDrive
 mysql -u root -p < sql/init.sql
 ```
 
-Este script crea la base de datos `clouddrive` y las tablas `users` y `files`, e inserta una cuenta de administrador inicial (10 GB) cuyo nombre de usuario y contraseña inicial están indicados en el script. **Asegúrese de cambiar la contraseña predeterminada de esta cuenta antes de desplegar la aplicación o de iniciar sesión por primera vez.**
+Este script crea la base de datos `clouddrive` y las tablas `users` y `files`, e inserta una cuenta de administrador inicial (10 GB). El nombre de usuario y la contraseña inicial de esta cuenta están indicados en el script. **Asegúrese de cambiar la contraseña predeterminada de esta cuenta antes de desplegar la aplicación o de iniciar sesión por primera vez.**
 
 ### 3. Editar la configuración
 
